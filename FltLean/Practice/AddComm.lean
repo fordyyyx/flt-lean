@@ -15,7 +15,9 @@ namespace FltLean.Practice
 
 theorem my_add_comm (a b : ℕ) : a + b = b + a := by
   induction b with
-  | zero => sorry
-  | succ n ih => sorry
+  | zero =>
+    rw [add_zero, zero_add]
+  | succ n ih =>
+    rw [Nat.add_succ, ih, ← Nat.succ_eq_add_one, Nat.succ_add]
 
 end FltLean.Practice
